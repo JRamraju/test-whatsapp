@@ -1,10 +1,14 @@
 const express = require("express");
+const cors = require("cors"); // 1. Imported the CORS package
 const { config, getMissingEnvVars } = require("./src/config");
 const { mountRoutes } = require("./src/routes");
 const { startOutboxListener } = require("./src/outboxProcessor");
 const { tryInitFirebase } = require("./src/firebase");
 
 const app = express();
+
+// 2. Enable CORS for all incoming requests (Must be BEFORE mountRoutes)
+app.use(cors());
 
 const missingEnv = getMissingEnvVars();
 if (missingEnv.length > 0) {

@@ -1,0 +1,27 @@
+# Dependency directories
+node_modules/
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment variables (CRITICAL: Never commit these)
+.env
+.env.local
+.env.development
+.env.production
+
+# Database / Cloud Credentials
+# Ignore Firebase service account JSON files or any other credential files
+*serviceAccountKey.json
+*-credentials.json
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Optional: TypeScript cache (if you migrate to TS later)
+*.tsbuildinfo
